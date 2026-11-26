@@ -1,0 +1,17 @@
+{
+  "test": "leaky-bucket-payment-queue",
+  "baseUrl": "http://host.docker.internal:8000",
+  "userId": "k6-payment-flow-20261127",
+  "pollingEnabled": true,
+  "attempted": 40,
+  "accepted": 40,
+  "rateLimited": 0,
+  "unavailable": 0,
+  "configuredQueueCapacity": 100,
+  "overAdmission": 0,
+  "overAdmissionRate": 0,
+  "completionFailures": 0,
+  "completionP95Ms": 6210.35,
+  "backendHeaderPresent": 40,
+  "backendDistribution": "Use backend_requests tags in the JSON output for per-backend counts"
+}
