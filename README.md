@@ -176,6 +176,91 @@ The first requests consume tokens from the shared Redis bucket. Once the limit i
 429 Too Many Requests
 ```
 
+For a clearer presentation, run the multi-user demo. It creates three independent user IDs: a fast user who sends a burst, a steady user, and a slow user. Each user gets a separate token bucket, so the fast user is rate-limited while the others continue to be accepted.
+
+```powershell
+.\scripts\Invoke-RateLimiterDemo.ps1
+```
+
+The final summary reports accepted and rate-limited requests per user. To reproduce the original single-user stream, use:
+
+```powershell
+.\scripts\Invoke-RateLimiterDemo.ps1 -SingleUser -RequestCount 220 -IntervalMs 100
+```
+
+Use the same simple syntax for either two or three users. Put `-UserCount` first, then add only the properties you want to change:
+
+```powershell
+# Default settings with two users
+.\scripts\Invoke-RateLimiterDemo.ps1 -UserCount 2
+
+# Default settings with three users
+.\scripts\Invoke-RateLimiterDemo.ps1 -UserCount 3
+
+# Two users
+.\scripts\Invoke-RateLimiterDemo.ps1 `
+  -UserCount 2 `
+  -FastUserRequests 150 -FastUserIntervalMs 10 `
+  -SteadyUserRequests 50 -SteadyUserIntervalMs 750
+
+# Three users
+.\scripts\Invoke-RateLimiterDemo.ps1 `
+  -UserCount 3 `
+  -FastUserRequests 110 -FastUserIntervalMs 20 `
+  -SteadyUserRequests 25 -SteadyUserIntervalMs 400 `
+  -SlowUserRequests 15 -SlowUserIntervalMs 800
+```
+
+Useful options are `-UserCount 2|3`, `-FastUserRequests`, `-SteadyUserRequests`, `-SlowUserRequests`, and the matching `*IntervalMs` options. In multi-user mode, the total request count is calculated from those per-user request counts.
+
+You can also set the actual bucket limits for the Docker demo. `-ApplyDockerConfig` recreates the application containers with the requested values before sending traffic.
+
+Token bucket / OTP with two users:
+
+```powershell
+.\scripts\Invoke-RateLimiterDemo.ps1 `
+  -Endpoint otp -UserCount 2 `
+  -TokenBucketCapacity 20 -TokenBucketRefillRatePerMinute 20 `
+  -FastUserRequests 60 -FastUserIntervalMs 0 `
+  -SteadyUserRequests 10 -SteadyUserIntervalMs 500 `
+  -ApplyDockerConfig
+```
+
+Token bucket / OTP with three users:
+
+```powershell
+.\scripts\Invoke-RateLimiterDemo.ps1 `
+  -Endpoint otp -UserCount 3 `
+  -TokenBucketCapacity 20 -TokenBucketRefillRatePerMinute 20 `
+  -FastUserRequests 60 -FastUserIntervalMs 0 `
+  -SteadyUserRequests 10 -SteadyUserIntervalMs 500 `
+  -SlowUserRequests 8 -SlowUserIntervalMs 800 `
+  -ApplyDockerConfig
+```
+
+Leaky bucket / payment with two users:
+
+```powershell
+.\scripts\Invoke-RateLimiterDemo.ps1 `
+  -Endpoint payment -UserCount 2 `
+  -LeakyBucketCapacity 10 -LeakyBucketLeakRatePerMinute 30 `
+  -FastUserRequests 30 -FastUserIntervalMs 0 `
+  -SteadyUserRequests 8 -SteadyUserIntervalMs 500 `
+  -ApplyDockerConfig
+```
+
+Leaky bucket / payment with three users:
+
+```powershell
+.\scripts\Invoke-RateLimiterDemo.ps1 `
+  -Endpoint payment -UserCount 3 `
+  -LeakyBucketCapacity 10 -LeakyBucketLeakRatePerMinute 30 `
+  -FastUserRequests 30 -FastUserIntervalMs 0 `
+  -SteadyUserRequests 8 -SteadyUserIntervalMs 500 `
+  -SlowUserRequests 5 -SlowUserIntervalMs 800 `
+  -ApplyDockerConfig
+```
+
 ### Payment — Leaky Bucket
 
 ```powershell
