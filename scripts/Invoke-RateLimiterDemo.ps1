@@ -6,30 +6,30 @@ param(
     [ValidateSet(2, 3)]
     [int] $UserCount = 3, # Number of simulated users in the default scenario.
     [ValidateRange(1, 100000)]
-    [int] $TokenBucketCapacity = 100, # Token-bucket capacity to apply when Docker configuration is enabled.
+    [int] $TokenBucketCapacity = 25, # Token-bucket capacity to apply when Docker configuration is enabled.
     [ValidateRange(1, 100000)]
-    [int] $TokenBucketRefillRatePerMinute = 100, # Token-bucket refill rate to apply when Docker configuration is enabled.
+    [int] $TokenBucketRefillRatePerMinute = 10, # Token-bucket refill rate to apply when Docker configuration is enabled.
     [ValidateRange(1, 100000)]
-    [int] $LeakyBucketCapacity = 100, # Leaky-bucket queue capacity to apply when Docker configuration is enabled.
+    [int] $LeakyBucketCapacity = 25, # Leaky-bucket queue capacity to apply when Docker configuration is enabled.
     [ValidateRange(1, 100000)]
-    [int] $LeakyBucketLeakRatePerMinute = 100, # Leaky-bucket leak rate to apply when Docker configuration is enabled.
+    [int] $LeakyBucketLeakRatePerMinute = 20, # Leaky-bucket leak rate to apply when Docker configuration is enabled.
     [switch] $ApplyDockerConfig, # Apply the configured limits by recreating the Compose app containers.
     [int] $RequestCount = 220, # Total number of requests to send.
     [ValidateRange(0, 60000)]
     [int] $IntervalMs = 100, # Milliseconds to wait between requests.
     [switch] $SingleUser, # Use the original one-user stream instead of the multi-user scenario.
     [ValidateRange(1, 10000)]
-    [int] $FastUserRequests = 140, # Requests from the fast user in the default scenario.
+    [int] $FastUserRequests = 30, # Requests from the fast user in the default scenario.
     [ValidateRange(1, 10000)]
-    [int] $SteadyUserRequests = 50, # Requests from the steady user in the default scenario.
+    [int] $SteadyUserRequests = 32, # Requests from the steady user in the default scenario.
     [ValidateRange(1, 10000)]
-    [int] $SlowUserRequests = 30, # Requests from the slow user in the default scenario.
+    [int] $SlowUserRequests = 12, # Requests from the slow user in the default scenario.
     [ValidateRange(0, 60000)]
-    [int] $FastUserIntervalMs = 25, # Fast user request spacing.
+    [int] $FastUserIntervalMs = 50, # Fast user request spacing.
     [ValidateRange(1, 60000)]
-    [int] $SteadyUserIntervalMs = 500, # Steady user request spacing.
+    [int] $SteadyUserIntervalMs = 800, # Steady user request spacing.
     [ValidateRange(1, 60000)]
-    [int] $SlowUserIntervalMs = 1000, # Slow user request spacing.
+    [int] $SlowUserIntervalMs = 900, # Slow user request spacing.
     [ValidateRange(50, 60000)]
     [int] $PollIntervalMs = 250, # Delay between payment-status checks while draining the queue.
     [string] $UserId = "demo-user-$([Guid]::NewGuid().ToString('N').Substring(0, 8))", # New user ID keeps each run isolated.

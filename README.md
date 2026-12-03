@@ -220,9 +220,9 @@ Token bucket / OTP with two users:
 ```powershell
 .\scripts\Invoke-RateLimiterDemo.ps1 `
   -Endpoint otp -UserCount 2 `
-  -TokenBucketCapacity 20 -TokenBucketRefillRatePerMinute 20 `
-  -FastUserRequests 60 -FastUserIntervalMs 0 `
-  -SteadyUserRequests 10 -SteadyUserIntervalMs 500 `
+  -TokenBucketCapacity 25 -TokenBucketRefillRatePerMinute 10 `
+  -FastUserRequests 30 -FastUserIntervalMs 50 `
+  -SteadyUserRequests 32 -SteadyUserIntervalMs 800 `
   -ApplyDockerConfig
 ```
 
@@ -231,10 +231,10 @@ Token bucket / OTP with three users:
 ```powershell
 .\scripts\Invoke-RateLimiterDemo.ps1 `
   -Endpoint otp -UserCount 3 `
-  -TokenBucketCapacity 20 -TokenBucketRefillRatePerMinute 20 `
-  -FastUserRequests 60 -FastUserIntervalMs 0 `
-  -SteadyUserRequests 10 -SteadyUserIntervalMs 500 `
-  -SlowUserRequests 8 -SlowUserIntervalMs 800 `
+  -TokenBucketCapacity 25 -TokenBucketRefillRatePerMinute 10 `
+  -FastUserRequests 30 -FastUserIntervalMs 50 `
+  -SteadyUserRequests 32 -SteadyUserIntervalMs 800 `
+  -SlowUserRequests 12 -SlowUserIntervalMs 900 `
   -ApplyDockerConfig
 ```
 
@@ -243,9 +243,9 @@ Leaky bucket / payment with two users:
 ```powershell
 .\scripts\Invoke-RateLimiterDemo.ps1 `
   -Endpoint payment -UserCount 2 `
-  -LeakyBucketCapacity 10 -LeakyBucketLeakRatePerMinute 30 `
-  -FastUserRequests 30 -FastUserIntervalMs 0 `
-  -SteadyUserRequests 8 -SteadyUserIntervalMs 500 `
+  -LeakyBucketCapacity 25 -LeakyBucketLeakRatePerMinute 20 `
+  -FastUserRequests 32 -FastUserIntervalMs 50 `
+  -SteadyUserRequests 34 -SteadyUserIntervalMs 900 `
   -ApplyDockerConfig
 ```
 
@@ -254,10 +254,10 @@ Leaky bucket / payment with three users:
 ```powershell
 .\scripts\Invoke-RateLimiterDemo.ps1 `
   -Endpoint payment -UserCount 3 `
-  -LeakyBucketCapacity 10 -LeakyBucketLeakRatePerMinute 30 `
-  -FastUserRequests 30 -FastUserIntervalMs 0 `
-  -SteadyUserRequests 8 -SteadyUserIntervalMs 500 `
-  -SlowUserRequests 5 -SlowUserIntervalMs 800 `
+  -LeakyBucketCapacity 25 -LeakyBucketLeakRatePerMinute 20 `
+  -FastUserRequests 32 -FastUserIntervalMs 50 `
+  -SteadyUserRequests 34 -SteadyUserIntervalMs 900 `
+  -SlowUserRequests 12 -SlowUserIntervalMs 700 `
   -ApplyDockerConfig
 ```
 
