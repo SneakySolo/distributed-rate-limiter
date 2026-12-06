@@ -12,6 +12,7 @@ public class OtpController {
     private final RateLimiterService rateLimiterService;
 
     public OtpController(RateLimiterService rateLimiterService) {
+
         this.rateLimiterService = rateLimiterService;
     }
 
